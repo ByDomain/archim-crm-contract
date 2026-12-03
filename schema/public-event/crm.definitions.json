@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://archim.bydomain/schema/crm/crm.definitions.json",
+  "title": "CRM definitions",
+  "description": "Types shared by CRM's public events.",
+  "$defs": {
+    "dateTime": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 with microseconds and offset."
+    },
+    "party": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The id of Party's public events."
+    },
+    "kind": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "maxLength": 64,
+      "description": "What happened: CRM's vocabulary, configured per customer."
+    },
+    "participants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "party",
+          "role"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "party": {
+            "$ref": "#/$defs/party"
+          },
+          "role": {
+            "enum": [
+              "organizer",
+              "participant"
+            ]
+          }
+        }
+      }
+    },
+    "word": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "maxLength": 64,
+      "description": "A word of CRM's vocabularies (purposes, channels, kinds of sources), configured per customer."
+    },
+    "legalBasis": {
+      "enum": [
+        "consent",
+        "contract",
+        "legal_obligation",
+        "vital_interests",
+        "public_task",
+        "legitimate_interests"
+      ],
+      "description": "GDPR, article 6(1)."
+    },
+    "money": {
+      "type": "object",
+      "required": [
+        "amount",
+        "currencyCode"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "type": "string",
+          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+        },
+        "currencyCode": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      },
+      "description": "An amount as a decimal string, in an ISO 4217 currency."
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "A calendar date, Y-m-d."
+    },
+    "probability": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    }
+  }
+}
